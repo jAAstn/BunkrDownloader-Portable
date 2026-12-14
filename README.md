@@ -5,7 +5,7 @@ This project is a fork of the original [BunkrDownloader by Lysagxra](https://git
 This version focuses on providing an user-friendly **Graphical User Interface (GUI)** and includes other features to make downloading as simple as possible. It was originally built for Windows, and now also runs — CLI and GUI — on **Linux** (see the [Linux section](#-linux-usage) below).
 
 ### Screenshots
-*Download tab: paste a URL or load a batch file, watch live progress in the log.*
+*Download tab: paste a URL or load a URL list, watch live progress in the log.*
 
 ![Download tab](screenshots/screenshot-download-tab.png)
 
