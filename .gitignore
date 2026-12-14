@@ -170,6 +170,10 @@ cython_debug/
 
 # WiX Toolset build artifacts
 *.wixpdb
+
+# Backups written by update_backend.py and update_gui.py.
+Backups/
+
 #BunkrDownloader
 Downloads/
 URLs.txt

@@ -20,6 +20,20 @@ fi
 # shellcheck source=/dev/null
 source venv/bin/activate
 
+if [ -z "${SKIP_UPDATE_CHECK:-}" ]; then
+    echo "Checking for backend updates..."
+    python update_backend.py \
+        || echo "WARNING: Backend update was not applied; using the current backend."
+    echo "Checking for GUI updates..."
+    python update_gui.py \
+        || echo "WARNING: GUI update was not applied; using the current GUI."
+    echo
+fi
+
+echo "Installing dependencies..."
+pip install -r requirements.txt \
+    || echo "WARNING: Could not install requirements; using installed packages."
+
 echo "Installing PyInstaller..."
 pip install --upgrade pyinstaller
 

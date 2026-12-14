@@ -28,6 +28,7 @@ This fork includes all the powerful core features from the original, plus:
 *   **Detailed CLI Window (optional):** Toggle in Settings to spawn each download in its own console for the full Rich progress bars.
 *   **Automatic Folder Opening:** Once your download is complete, the folder containing the files will automatically open.
 *   **Build & Setup Scripts:** Comes with `.bat` scripts for Windows and `.sh` scripts for Linux/macOS to easily set up the environment and build the executable from source.
+*   **Automatic Build Updates:** Before packaging, the build scripts check upstream for a newer backend and GUI, merge your local changes, and build with the newest versions.
 
 ### Core Features
 
@@ -69,6 +70,15 @@ If you want to build the application yourself:
     build.bat
     ```
     The `.exe` will be available in the `dist` folder.
+
+### Automatic update checks
+
+`build.bat` checks both upstream projects before packaging:
+
+*   `update_backend.py` merges the newest backend release.
+*   `update_gui.py` merges the newest GUI release (`GUIv*` tag).
+
+Both use a three-way merge against the last synced release (`.backend_base.json` and `.gui_base.json`) and keep the fork's changes. The GUI updater syncs the GUI code, new source modules, `requirements.txt` and the MSI version; local icons, screenshots, build scripts and the PyInstaller spec stay untouched. If a merge conflicts, nothing is overwritten, a backup is kept under `Backups/`, and the build continues with the current version. Run the script directly to see the files that need a manual merge; after resolving them, set the matching version in the state file. Set `SKIP_UPDATE_CHECK=1` to skip the checks; the Linux release workflow does this so the artifact matches the pushed tag. `build.sh` runs the same checks on Linux.
 
 ## 🐧 Linux Usage
 

@@ -22,11 +22,31 @@ if %ERRORLEVEL% NEQ 0 (
     exit /b 1
 )
 
+if /I "%SKIP_UPDATE_CHECK%"=="1" goto after_update_checks
+
 echo Checking for backend updates...
 python update_backend.py
 if errorlevel 1 (
     echo.
     echo WARNING: Backend update was not applied - building with the current backend.
+    echo.
+)
+
+echo Checking for GUI updates...
+python update_gui.py
+if errorlevel 1 (
+    echo.
+    echo WARNING: GUI update was not applied - building with the current GUI.
+    echo.
+)
+
+:after_update_checks
+
+echo Installing dependencies...
+pip install -r requirements.txt
+if errorlevel 1 (
+    echo.
+    echo WARNING: Could not install requirements - building with installed packages.
     echo.
 )
 
@@ -39,7 +59,7 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo Building executable...
-pyinstaller BunkrDownloaderPortableGUI.spec
+pyinstaller BunkrDownloaderPortableGUI.spec --noconfirm
 
 if %ERRORLEVEL% NEQ 0 (
     echo Build failed.
